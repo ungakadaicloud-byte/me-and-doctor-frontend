@@ -7,13 +7,15 @@ import { App as CapacitorApp } from '@capacitor/app';
 // nowhere left to go back to. This listener is only ever invoked inside
 // the native Android shell — on the web build, Capacitor's App plugin
 // never fires 'backButton', so this hook is a safe no-op there.
+const EXIT_PATHS = ['/', '/login', '/dashboard'];
+
 export function useAndroidBackButton() {
   const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
     const listener = CapacitorApp.addListener('backButton', () => {
-      if (location.pathname === '/' || location.pathname === '/login') {
+      if (EXIT_PATHS.includes(location.pathname)) {
         CapacitorApp.exitApp();
       } else {
         navigate(-1);
