@@ -21,7 +21,7 @@ export default function Onboarding() {
     setBusy(true);
     try {
       await onboard(details);
-      navigate('/');
+      navigate('/dashboard');
     } catch (err) {
       console.error('onboard failed:', err);
       const code = err?.response?.data?.error;
