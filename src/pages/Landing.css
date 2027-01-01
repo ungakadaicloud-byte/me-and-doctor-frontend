@@ -35,4 +35,14 @@
 @media (max-width:800px) {
   .lp-nav nav { display:none; }
   .lp-hero, .split, .grid3, .grid4, .grid2 { grid-template-columns:1fr; }
+.lp h1, .lp h2, .lp h3 { font-weight: 600; font-family: 'Noto Sans Tamil','Inter',sans-serif; }
+.lp h2 { font-size: clamp(22px, 3vw, 32px); line-height: 1.4; margin: 12px 0 0; }
+.lp h3 { font-size: 16px; }
+.lp-section { padding: 40px 6vw; }
+.lp-final h2 { color: #fff; font-size: clamp(20px, 3vw, 28px); }
+.lp-final p { margin: 8px 0 20px; color: #cbd2e0; }
+.lp img { max-width: 100%; height: auto; }
+.split img { object-fit: cover; min-height: 220px; background: #eee; }
+.lp-hero-img { min-height: 180px; }
+.eyebrow { margin: 0 0 6px; }
 }
