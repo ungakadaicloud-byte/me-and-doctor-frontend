@@ -28,7 +28,7 @@ export default function AuthCallback() {
     const routeWithSession = () => {
       attemptRef.current += 1;
       api.get('/api/clinic')
-        .then(() => { if (!cancelled) navigate('/'); })
+        .then(() => { if (!cancelled) navigate('/dashboard'); })
         .catch((err) => {
           if (cancelled) return;
 
