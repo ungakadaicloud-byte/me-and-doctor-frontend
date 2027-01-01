@@ -81,26 +81,26 @@ export default function Login() {
 
   const ready = phone.length === 10 && !!password;
   const inputCls =
-    'mt-1.5 w-full bg-white border-2 border-[#e6dcc8] rounded-xl px-4 py-3 text-base text-[#16213e] placeholder-[#a9a9b5] focus:outline-none focus:border-[#b8924a] focus:ring-4 focus:ring-[#b8924a]/20 transition';
+    'mt-1 w-full bg-white border-2 border-[#e6dcc8] rounded-xl px-4 py-2.5 text-base text-[#16213e] placeholder-[#a9a9b5] focus:outline-none focus:border-[#b8924a] focus:ring-4 focus:ring-[#b8924a]/20 transition';
 
   return (
     <div
-      className="min-h-screen flex flex-col items-center justify-center px-4 py-8"
+      className="min-h-[100dvh] flex flex-col items-center justify-center px-4 py-3"
       style={{
         background:
           'radial-gradient(ellipse at top, #fff3d6 0%, #fffaf0 40%, #ffffff 100%)',
       }}
     >
-      <div className="w-full max-w-sm bg-white rounded-3xl px-7 py-9 border-t-4 border-[#b8924a] shadow-[0_20px_50px_-12px_rgba(22,33,62,0.25)]">
-        <div className="text-center mb-7">
-          <img src={logo} alt="Me & Doctor" className="w-24 h-24 mx-auto mb-3 object-contain drop-shadow-md" />
-          <div className="font-display text-3xl font-semibold text-[#16213e]">Me &amp; Doctor</div>
-          <div className="inline-block mt-2 px-3 py-0.5 rounded-full bg-[#fbf0d9] text-[#8a6d3b] text-sm font-semibold tracking-wide">
+      <div className="w-full max-w-sm bg-white rounded-3xl px-6 py-6 border-t-4 border-[#b8924a] shadow-[0_20px_50px_-12px_rgba(22,33,62,0.25)]">
+        <div className="text-center mb-4">
+          <img src={logo} alt="Me & Doctor" className="w-20 h-20 mx-auto mb-2 object-contain drop-shadow-md" />
+          <div className="font-display text-2xl font-semibold text-[#16213e]">Me &amp; Doctor</div>
+          <div className="inline-block mt-1.5 px-3 py-0.5 rounded-full bg-[#fbf0d9] text-[#8a6d3b] text-sm font-semibold tracking-wide">
             Clinic OS
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-3">
           <div>
             <label className="text-sm font-medium text-[#16213e] font-tamil">மொபைல் எண் · Phone Number</label>
             <input
@@ -123,13 +123,13 @@ export default function Login() {
               <button
                 type="button"
                 onClick={() => setShowPw((v) => !v)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 mt-[3px] text-xs font-semibold text-[#8a6d3b]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 mt-[2px] text-xs font-semibold text-[#8a6d3b]"
               >
                 {showPw ? 'மறை' : 'காட்டு'}
               </button>
             </div>
             {mode === 'signup' && (
-              <div className="text-xs text-[#6b7280] mt-1.5">குறைந்தது 6 எழுத்துகள்</div>
+              <div className="text-xs text-[#6b7280] mt-1">குறைந்தது 6 எழுத்துகள்</div>
             )}
           </div>
 
@@ -138,7 +138,7 @@ export default function Login() {
 
           <button
             disabled={busy || !ready}
-            className={`w-full rounded-xl py-3.5 text-base font-semibold text-white shadow-lg transition active:scale-[0.98] ${
+            className={`w-full rounded-xl py-3 text-base font-semibold text-white shadow-lg transition active:scale-[0.98] ${
               ready && !busy ? 'opacity-100' : 'opacity-60'
             }`}
             style={{ background: 'linear-gradient(135deg, #c9a05a 0%, #b8924a 50%, #9d7a36 100%)' }}
@@ -154,7 +154,7 @@ export default function Login() {
             real inbox behind the pseudo-email, and this matches how
             the team already plans to handle it during the manual/
             onboarding phase. */}
-        <p className="text-center text-sm text-[#4b5563] mt-5">
+        <p className="text-center text-sm text-[#4b5563] mt-3">
           கடவுச்சொல் மறந்துவிட்டதா? Support-ஐ அழையுங்கள்.
         </p>
 
@@ -162,7 +162,7 @@ export default function Login() {
             equal-weight tab — during the manual-onboarding phase,
             "Log In" is the action almost every visitor needs; making
             Sign Up visually loud invited accidental self-registration. */}
-        <p className="text-center text-sm text-[#4b5563] mt-5 pt-5 border-t border-[#f0e8d6]">
+        <p className="text-center text-sm text-[#4b5563] mt-3 pt-3 border-t border-[#f0e8d6]">
           {mode === 'login' ? (
             <>புதிய கிளினிக்-ஆ? <button type="button" onClick={() => { setMode('signup'); setError(''); setInfo(''); }} className="text-[#8a6d3b] font-semibold underline underline-offset-2">பதிவு செய்யுங்கள்</button></>
           ) : (
@@ -172,8 +172,8 @@ export default function Login() {
       </div>
 
       {!Capacitor.isNativePlatform() && (
-        <Link to="/" className="mt-5 text-sm font-medium text-[#8a6d3b]">
-          ← முகப்புப் பக்கத்திற்குத் திரும்பு
+        <Link to="/" className="mt-3 text-sm font-medium text-[#8a6d3b]">
+          ← முகப்புப் பக்கத்திற்குத் திரும்புங்கள்
         </Link>
       )}
     </div>
