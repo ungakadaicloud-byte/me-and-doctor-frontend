@@ -27,6 +27,11 @@ const STEPS = [
   'Organize Daily Clinic Activities',
 ];
 
+const WHATSAPP_NUMBER = '919597911062'; // 91 = இந்தியா குறியீடு
+const DEMO_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  'வணக்கம், Me & Doctor Clinic OS Demo பார்க்க விரும்புகிறேன்.'
+)}`;
+
 export default function Landing() {
   const { session, loading } = useAuth();
 
@@ -77,7 +82,14 @@ export default function Landing() {
           </p>
           <div className="lp-cta">
             <Link to="/login?mode=signup" className="btn btn-gold">இப்போதே தொடங்குங்கள்</Link>
-            <a href="#about" className="btn btn-outline">▷ Demo பார்க்கவும்</a>
+            <a
+              href={DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline"
+            >
+              ▷ Demo பார்க்கவும்
+            </a>
           </div>
         </div>
         <img className="lp-hero-img" src="/hero-dashboard.png" alt="Clinic OS dashboard" />
@@ -136,7 +148,14 @@ export default function Landing() {
         <h2>உங்கள் கிளினிக்கின் டிஜிட்டல் பயணத்தைத் தொடங்குங்கள்.</h2>
         <p>Take Your Clinic to the Next Level.</p>
         <Link to="/login?mode=signup" className="btn btn-gold">Get Started</Link>
-        <a href="#about" className="btn btn-ghost">Book a Demo</a>
+        <a
+          href={DEMO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-ghost"
+        >
+          Book a Demo
+        </a>
       </section>
 
       <footer className="lp-footer">
