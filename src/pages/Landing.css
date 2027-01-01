@@ -45,4 +45,28 @@
 .split img { object-fit: cover; min-height: 220px; background: #eee; }
 .lp-hero-img { min-height: 180px; }
 .eyebrow { margin: 0 0 6px; }
+html, body { overflow-x: hidden; }
+.lp { overflow-x: hidden; }
+.lp * { box-sizing: border-box; min-width: 0; }
+
+.lp .lp-brand img { height: 40px; width: auto; max-width: none; flex-shrink: 0; }
+.lp .lp-brand.light img { height: 36px; }
+.lp .lp-brand { min-width: 0; }
+.lp .lp-brand strong { white-space: nowrap; }
+
+.lp .btn { white-space: nowrap; line-height: 1.2; text-align: center; }
+.lp h1, .lp h2, .lp p { overflow-wrap: anywhere; }
+
+@media (max-width: 800px) {
+  .lp-nav { padding: 10px 16px; gap: 8px; }
+  .lp .lp-brand img { height: 32px; }
+  .lp-brand small { display: none; }
+  .lp-actions { gap: 6px; }
+  .lp .btn { padding: 8px 12px; font-size: 13px; }
+  .lp-hero { padding: 32px 16px; gap: 24px; }
+  .lp-hero h1 { font-size: 26px; }
+  .lp-section { padding: 32px 16px; }
+  .lp-final { margin: 0 16px 32px; padding: 32px 16px; }
+  .lp-final .btn { margin: 6px 4px 0; }
+  .lp-footer { padding: 24px 16px; }
 }
