@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabaseClient';
 import api from '../lib/api';
+import logo from '../assets/logo.png';
 
 const MAX_API_ATTEMPTS = 3;
 const API_RETRY_DELAY_MS = 1500;
@@ -95,17 +96,32 @@ export default function AuthCallback() {
   }, [navigate]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-cream px-4">
-      <div className="chit px-8 py-10 text-center max-w-sm w-full">
+    <div
+      className="min-h-[100dvh] flex items-center justify-center px-4"
+      style={{
+        background: 'radial-gradient(ellipse at top, #fff3d6 0%, #fffaf0 40%, #ffffff 100%)',
+      }}
+    >
+      <div className="w-full max-w-sm bg-white rounded-3xl px-6 py-8 text-center border-t-4 border-[#b8924a] shadow-[0_20px_50px_-12px_rgba(22,33,62,0.25)]">
+        <img src={logo} alt="Me & Doctor" className="w-20 h-20 mx-auto mb-3 object-contain drop-shadow-md" />
         {error ? (
           <>
-            <p className="text-clay text-sm mb-4">{error}</p>
-            <a href="/login" className="text-xs text-brass-deep underline underline-offset-2">உள்நுழைவுக்குத் திரும்பு · Back to Login</a>
+            <p className="text-[#b3261e] text-sm bg-[#fdecea] rounded-lg px-3 py-2 mb-4">{error}</p>
+            <a
+              href="/login"
+              className="inline-block rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-lg"
+              style={{ background: 'linear-gradient(135deg, #c9a05a 0%, #b8924a 50%, #9d7a36 100%)' }}
+            >
+              உள்நுழைவுக்குத் திரும்புங்கள் · Back to Login
+            </a>
           </>
         ) : (
-          <p className="text-sm text-ink-soft">
-            {retrying ? 'இன்னும் கொஞ்சம்... · Almost there...' : 'சரிபார்க்கிறது... · Verifying...'}
-          </p>
+          <>
+            <div className="mx-auto mb-3 h-8 w-8 rounded-full border-4 border-[#f0e3c4] border-t-[#b8924a] animate-spin" />
+            <p className="text-base font-medium text-[#16213e]">
+              {retrying ? 'இன்னும் கொஞ்சம்... · Almost there...' : 'சரிபார்க்கிறது... · Verifying...'}
+            </p>
+          </>
         )}
       </div>
     </div>
