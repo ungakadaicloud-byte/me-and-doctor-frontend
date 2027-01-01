@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import api from '../lib/api';
 import logo from '../assets/logo.png';
@@ -7,7 +7,8 @@ import logo from '../assets/logo.png';
 export default function Login() {
   const { signIn, signUp } = useAuth();
   const navigate = useNavigate();
-  const [mode, setMode] = useState('login'); // login | signup
+  const [searchParams] = useSearchParams();
+  const [mode, setMode] = useState(searchParams.get('mode') === 'signup' ? 'signup' : 'login'); // login | signup
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -19,12 +20,12 @@ export default function Login() {
   const routeAfterAuth = async () => {
     try {
       await api.get('/api/clinic');
-      navigate('/');
+      navigate('/dashboard');
     } catch (err) {
       if (err.response?.status === 403 && err.response.data?.error === 'no_clinic_for_user') {
         navigate('/onboarding');
       } else {
-        navigate('/');
+        navigate('/dashboard');
       }
     }
   };
